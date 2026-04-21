@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clase 3 · Funciones de Excel</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../nav.css" />
+</head>
+<body>
+  <nav class="site-nav" data-root="../"></nav>
+
+  <!-- ========= HEADER ========= -->
+  <header class="hero">
+    <div class="hero-grid"></div>
+    <div class="hero-scan"></div>
+    <div class="hero-content">
+      <div class="badge">📊 COMPUTACIÓN APLICADA · 4TO BACHILLERATO</div>
+      <div class="clase-num">CLASE <span class="num-glow">03</span></div>
+      <h1 class="hero-title">
+        <span class="line1">FUNCIONES</span>
+        <span class="line2">DE EXCEL</span>
+      </h1>
+      <p class="hero-sub">El Motor de los Datos</p>
+      <div class="hero-meta">
+        <span class="meta-item">👨‍💻 Prof. Emerson Sec</span>
+        <span class="meta-sep">|</span>
+        <span class="meta-item">⏱ 55 min</span>
+        <span class="meta-sep">|</span>
+        <span class="meta-item">🎯 3 Secciones</span>
+      </div>
+      <a href="#seccion1" class="cta-btn">INICIAR CLASE <span class="arrow">↓</span></a>
+    </div>
+    <div class="hero-deco">
+      <div class="deco-code">
+        <span>=SUMA(A1:A10)</span>
+        <span>=PROMEDIO(B2:B15)</span>
+        <span>=MAX(C1:C100)</span>
+        <span>=CONTARA(D:D)</span>
+        <span>=MIN(E2:E50)</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========= NAV FLOTANTE ========= -->
+  <nav class="floating-nav" id="floatingNav">
+    <a href="#seccion1" class="nav-dot" data-label="Fórmulas vs Funciones"></a>
+    <a href="#seccion2" class="nav-dot" data-label="Top 5 Funciones"></a>
+    <a href="#seccion3" class="nav-dot" data-label="Referencias Absolutas"></a>
+    <a href="#tarea" class="nav-dot" data-label="Tarea"></a>
+  </nav>
+
+  <main>
+
+    <!-- ========= SECCIÓN 1: FÓRMULAS VS FUNCIONES ========= -->
+    <section class="section" id="seccion1">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-badge">SECCIÓN 01</div>
+          <h2 class="section-title">Fórmulas <span class="vs">VS</span> Funciones</h2>
+          <p class="section-desc">¿Cuál es la diferencia real?</p>
+          <div class="time-tag">⏱ 15 minutos</div>
+        </div>
+
+        <!-- Comparativa -->
+        <div class="compare-grid">
+          <div class="compare-card formula-card">
+            <div class="card-icon">✏️</div>
+            <h3>FÓRMULA</h3>
+            <p class="card-def">Ecuación matemática <strong>escrita a mano</strong> por el usuario, celda por celda.</p>
+            <div class="code-block">
+              <span class="code-comment">// Sumar 4 celdas manualmente</span>
+              <span class="code-line bad">=A1+A2+A3+A4</span>
+              <span class="code-comment">// Calcular porcentaje</span>
+              <span class="code-line bad">=(B2*12)/100</span>
+            </div>
+            <div class="card-tag tag-bad">❌ Tedioso para datos grandes</div>
+          </div>
+
+          <div class="compare-divider">
+            <div class="divider-line"></div>
+            <div class="divider-icon">⚡</div>
+            <div class="divider-line"></div>
+          </div>
+
+          <div class="compare-card funcion-card">
+            <div class="card-icon">🚀</div>
+            <h3>FUNCIÓN</h3>
+            <p class="card-def">Fórmula <strong>preprogramada</strong> en Excel. Hace trabajo complejo con una palabra clave.</p>
+            <div class="code-block">
+              <span class="code-comment">// Suma automática de rango</span>
+              <span class="code-line good">=SUMA(A1:A4)</span>
+              <span class="code-comment">// Trabaja con 1000 celdas igual</span>
+              <span class="code-line good">=SUMA(A1:A1000)</span>
+            </div>
+            <div class="card-tag tag-good">✅ Potente, rápida y escalable</div>
+          </div>
+        </div>
+
+        <!-- Sintaxis -->
+        <div class="syntax-box">
+          <div class="syntax-title">⚙️ SINTAXIS DE UNA FUNCIÓN</div>
+          <div class="syntax-display">
+            <span class="syn-eq">=</span><span class="syn-name">NOMBRE_FUNCION</span><span class="syn-paren">(</span><span class="syn-arg1">Argumento1</span><span class="syn-semi"> ; </span><span class="syn-arg2">Argumento2</span><span class="syn-semi"> ; </span><span class="syn-more">...</span><span class="syn-paren">)</span>
+          </div>
+          <div class="syntax-legend">
+            <div class="leg-item"><span class="leg-dot dot-eq">=</span>Siempre empieza con igual</div>
+            <div class="leg-item"><span class="leg-dot dot-name">N</span>Nombre de la función (mayúsculas)</div>
+            <div class="leg-item"><span class="leg-dot dot-arg">A</span>Argumentos: celdas, rangos, números o texto</div>
+          </div>
+        </div>
+
+        <!-- Analogía -->
+        <div class="analogy-box">
+          <div class="analogy-icon">💡</div>
+          <div class="analogy-content">
+            <h4>ANALOGÍA CON PROGRAMACIÓN</h4>
+            <p>En Java o C# que verán próximamente, una función de Excel es exactamente igual a un <strong class="highlight-green">método</strong> que recibe <strong class="highlight-cyan">parámetros</strong>.</p>
+            <div class="analogy-compare">
+              <div class="anl-col">
+                <div class="anl-label">Java / C#</div>
+                <code>calcularSuma(A1, A10);</code>
+              </div>
+              <div class="anl-arrow">≡</div>
+              <div class="anl-col">
+                <div class="anl-label">Excel</div>
+                <code>=SUMA(A1:A10)</code>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========= SECCIÓN 2: TOP 5 FUNCIONES ========= -->
+    <section class="section section-dark" id="seccion2">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-badge">SECCIÓN 02</div>
+          <h2 class="section-title">El <span class="highlight-yellow">TOP 5</span> Esencial</h2>
+          <p class="section-desc">Las funciones que usarás el 90% del tiempo</p>
+          <div class="time-tag">⏱ 25 minutos · Demostración en vivo</div>
+        </div>
+
+        <!-- Tabla demo -->
+        <div class="demo-context">
+          <div class="demo-label">📋 TABLA DE EJEMPLO: Notas de 5 Alumnos</div>
+          <div class="excel-table-wrap">
+            <table class="excel-table">
+              <thead>
+                <tr>
+                  <th class="col-abc">A</th>
+                  <th class="col-abc">B</th>
+                  <th class="col-abc">C</th>
+                  <th class="col-abc">D</th>
+                  <th class="col-abc">E</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="row-header">
+                  <td>Alumno</td>
+                  <td>Matemática</td>
+                  <td>Programación</td>
+                  <td>Redes</td>
+                  <td>Diseño</td>
+                </tr>
+                <tr><td class="cell-name">Ana</td><td class="cell-num">85</td><td class="cell-num">90</td><td class="cell-num">78</td><td class="cell-num">92</td></tr>
+                <tr><td class="cell-name">Luis</td><td class="cell-num">70</td><td class="cell-num">88</td><td class="cell-num">65</td><td class="cell-num">75</td></tr>
+                <tr><td class="cell-name">María</td><td class="cell-num">95</td><td class="cell-num">72</td><td class="cell-num">88</td><td class="cell-num">60</td></tr>
+                <tr><td class="cell-name">Pedro</td><td class="cell-num">60</td><td class="cell-num">95</td><td class="cell-num">70</td><td class="cell-num">85</td></tr>
+                <tr><td class="cell-name">Sara</td><td class="cell-num">80</td><td class="cell-num">68</td><td class="cell-num">92</td><td class="cell-num">77</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Cards de funciones -->
+        <div class="functions-grid">
+
+          <div class="func-card" data-func="suma">
+            <div class="func-number">01</div>
+            <div class="func-header">
+              <div class="func-emoji">➕</div>
+              <div class="func-name-block">
+                <span class="func-name">=SUMA()</span>
+                <span class="func-en">SUM</span>
+              </div>
+            </div>
+            <p class="func-desc">Suma todos los valores de un rango. Funciona igual con 4 celdas que con 4,000.</p>
+            <div class="func-example">
+              <div class="ex-label">EJEMPLO:</div>
+              <code>=SUMA(B2:B6)</code>
+              <div class="ex-result">→ <span class="result-val">390</span></div>
+            </div>
+            <button class="func-toggle" onclick="toggleTip('tip1')">VER TIP ▼</button>
+            <div class="func-tip" id="tip1">
+              💡 Selecciona el rango y presiona <kbd>Alt + =</kbd> para insertar SUMA automáticamente.
+            </div>
+          </div>
+
+          <div class="func-card" data-func="promedio">
+            <div class="func-number">02</div>
+            <div class="func-header">
+              <div class="func-emoji">📊</div>
+              <div class="func-name-block">
+                <span class="func-name">=PROMEDIO()</span>
+                <span class="func-en">AVERAGE</span>
+              </div>
+            </div>
+            <p class="func-desc">Calcula el promedio (media aritmética) de un rango de celdas. Ideal para notas escolares.</p>
+            <div class="func-example">
+              <div class="ex-label">EJEMPLO:</div>
+              <code>=PROMEDIO(B2:E2)</code>
+              <div class="ex-result">→ <span class="result-val">86.25</span> (Ana)</div>
+            </div>
+            <button class="func-toggle" onclick="toggleTip('tip2')">VER TIP ▼</button>
+            <div class="func-tip" id="tip2">
+              💡 Suma todos los valores y los divide entre la cantidad. Excel lo hace solo.
+            </div>
+          </div>
+
+          <div class="func-card func-dual" data-func="maxmin">
+            <div class="func-number">03</div>
+            <div class="func-header">
+              <div class="func-emoji">🏆</div>
+              <div class="func-name-block">
+                <span class="func-name">=MAX() / =MIN()</span>
+                <span class="func-en">MAXIMUM / MINIMUM</span>
+              </div>
+            </div>
+            <p class="func-desc">Encuentra el valor más alto (MAX) o más bajo (MIN) en miles de datos en milisegundos. Vitales en bases de datos grandes.</p>
+            <div class="func-example dual-example">
+              <div class="ex-row">
+                <code class="good">=MAX(C2:C6)</code>
+                <div class="ex-result">→ <span class="result-val result-max">95</span> (Pedro)</div>
+              </div>
+              <div class="ex-row">
+                <code class="warn">=MIN(C2:C6)</code>
+                <div class="ex-result">→ <span class="result-val result-min">68</span> (Sara)</div>
+              </div>
+            </div>
+            <button class="func-toggle" onclick="toggleTip('tip3')">VER TIP ▼</button>
+            <div class="func-tip" id="tip3">
+              💡 Útil para encontrar la venta más alta del mes o el producto más barato en inventario.
+            </div>
+          </div>
+
+          <div class="func-card func-dual" data-func="contar">
+            <div class="func-number">04</div>
+            <div class="func-header">
+              <div class="func-emoji">🔢</div>
+              <div class="func-name-block">
+                <span class="func-name">=CONTAR() / =CONTARA()</span>
+                <span class="func-en">COUNT / COUNTA</span>
+              </div>
+            </div>
+            <p class="func-desc">Ambas cuentan celdas, pero con una diferencia crucial que no debes olvidar:</p>
+            <div class="contar-compare">
+              <div class="contar-row">
+                <span class="contar-func good">=CONTAR()</span>
+                <span class="contar-desc">Solo cuenta celdas con <strong>números</strong></span>
+              </div>
+              <div class="contar-row">
+                <span class="contar-func cyan">=CONTARA()</span>
+                <span class="contar-desc">Cuenta celdas con <strong>cualquier contenido</strong> (texto, números, símbolos)</span>
+              </div>
+            </div>
+            <button class="func-toggle" onclick="toggleTip('tip4')">VER TIP ▼</button>
+            <div class="func-tip" id="tip4">
+              💡 Usa CONTARA para saber cuántas celdas NO están vacías. Ej: ¿Cuántos alumnos entregaron tarea?
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Mini quiz interactivo -->
+        <div class="quiz-box">
+          <div class="quiz-title">🧠 CHECK RÁPIDO — ¿Cuál función usarías?</div>
+          <div class="quiz-questions">
+            <div class="quiz-q" id="q1">
+              <p>"Quiero saber cuál alumno tuvo la nota más alta en Programación."</p>
+              <div class="quiz-opts">
+                <button class="qbtn" onclick="answerQ(1,'wrong')">= SUMA()</button>
+                <button class="qbtn" onclick="answerQ(1,'correct')">= MAX()</button>
+                <button class="qbtn" onclick="answerQ(1,'wrong')">= CONTARA()</button>
+              </div>
+              <div class="quiz-fb" id="fb1"></div>
+            </div>
+            <div class="quiz-q" id="q2">
+              <p>"Quiero sumar todas las notas de Matemática de la clase."</p>
+              <div class="quiz-opts">
+                <button class="qbtn" onclick="answerQ(2,'correct')">= SUMA()</button>
+                <button class="qbtn" onclick="answerQ(2,'wrong')">= PROMEDIO()</button>
+                <button class="qbtn" onclick="answerQ(2,'wrong')">= MIN()</button>
+              </div>
+              <div class="quiz-fb" id="fb2"></div>
+            </div>
+            <div class="quiz-q" id="q3">
+              <p>"Quiero saber cuántos alumnos escribieron su nombre en la columna A."</p>
+              <div class="quiz-opts">
+                <button class="qbtn" onclick="answerQ(3,'wrong')">= CONTAR()</button>
+                <button class="qbtn" onclick="answerQ(3,'correct')">= CONTARA()</button>
+                <button class="qbtn" onclick="answerQ(3,'wrong')">= MAX()</button>
+              </div>
+              <div class="quiz-fb" id="fb3"></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========= SECCIÓN 3: REFERENCIAS ABSOLUTAS ========= -->
+    <section class="section" id="seccion3">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-badge">SECCIÓN 03</div>
+          <h2 class="section-title">Referencias <span class="highlight-green">Absolutas</span></h2>
+          <p class="section-desc">El símbolo <span class="dollar-big">$</span> — Lo que separa a un novato de un buen técnico</p>
+          <div class="time-tag">⏱ 15 minutos</div>
+        </div>
+
+        <!-- El problema -->
+        <div class="ref-explainer">
+          <div class="ref-col problem-col">
+            <div class="ref-label label-bad">❌ EL PROBLEMA: REFERENCIA RELATIVA</div>
+            <p>Cuando <strong>arrastras</strong> una fórmula hacia abajo, Excel mueve las celdas automáticamente. Esto causa errores si hay una celda fija que no debe moverse.</p>
+
+            <div class="ref-visual">
+              <div class="ref-table">
+                <div class="ref-row header-row">
+                  <span>Precio Q.</span><span>Tipo de Cambio</span><span>Dólares</span>
+                </div>
+                <div class="ref-row" id="refRow1">
+                  <span class="price">Q. 780</span>
+                  <span class="rate">E1=7.80</span>
+                  <span class="formula-bad">=A2/E1 ✅</span>
+                </div>
+                <div class="ref-row" id="refRow2">
+                  <span class="price">Q. 1,560</span>
+                  <span class="rate">E2=vacía</span>
+                  <span class="formula-bad">=A3/E2 ❌</span>
+                </div>
+                <div class="ref-row" id="refRow3">
+                  <span class="price">Q. 390</span>
+                  <span class="rate">E3=vacía</span>
+                  <span class="formula-bad">=A4/E3 ❌</span>
+                </div>
+              </div>
+              <div class="error-badge">¡ERROR! E2 y E3 están vacías</div>
+            </div>
+          </div>
+
+          <div class="ref-arrow">→</div>
+
+          <div class="ref-col solution-col">
+            <div class="ref-label label-good">✅ LA SOLUCIÓN: REFERENCIA ABSOLUTA</div>
+            <p>El símbolo <strong class="highlight-green">$</strong> "congela" o "ancla" la celda para que no se mueva al arrastrar. Fija la fila, columna, o ambas.</p>
+
+            <div class="ref-visual">
+              <div class="ref-table">
+                <div class="ref-row header-row">
+                  <span>Precio Q.</span><span>Tipo de Cambio</span><span>Dólares</span>
+                </div>
+                <div class="ref-row good-row">
+                  <span class="price">Q. 780</span>
+                  <span class="rate rate-fixed">$E$1=7.80</span>
+                  <span class="formula-good">=A2/$E$1 ✅</span>
+                </div>
+                <div class="ref-row good-row">
+                  <span class="price">Q. 1,560</span>
+                  <span class="rate rate-fixed">$E$1=7.80</span>
+                  <span class="formula-good">=A3/$E$1 ✅</span>
+                </div>
+                <div class="ref-row good-row">
+                  <span class="price">Q. 390</span>
+                  <span class="rate rate-fixed">$E$1=7.80</span>
+                  <span class="formula-good">=A4/$E$1 ✅</span>
+                </div>
+              </div>
+              <div class="success-badge">$E$1 siempre apunta a 7.80 ✓</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tipos de referencia -->
+        <div class="ref-types">
+          <h3 class="ref-types-title">📌 Tipos de Referencia con $</h3>
+          <div class="ref-types-grid">
+            <div class="ref-type-card">
+              <code class="ref-code">A1</code>
+              <div class="ref-type-name">Relativa</div>
+              <p>Se mueve en filas y columnas al arrastrar.</p>
+            </div>
+            <div class="ref-type-card">
+              <code class="ref-code cyan-code">$A1</code>
+              <div class="ref-type-name">Columna Fija</div>
+              <p>La columna A no cambia, la fila sí.</p>
+            </div>
+            <div class="ref-type-card">
+              <code class="ref-code yellow-code">A$1</code>
+              <div class="ref-type-name">Fila Fija</div>
+              <p>La fila 1 no cambia, la columna sí.</p>
+            </div>
+            <div class="ref-type-card highlight-card">
+              <code class="ref-code green-code">$A$1</code>
+              <div class="ref-type-name">✅ Absoluta Total</div>
+              <p>Nada se mueve. Celda completamente fija.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Atajo F4 -->
+        <div class="shortcut-box">
+          <div class="shortcut-icon">⌨️</div>
+          <div class="shortcut-content">
+            <h4>ATAJO DE TECLADO PRO</h4>
+            <p>Selecciona la celda en tu fórmula y presiona:</p>
+            <div class="key-combo">
+              <kbd class="key">F4</kbd>
+            </div>
+            <p class="shortcut-tip">Los signos <strong>$</strong> aparecen automáticamente. Presiona <kbd>F4</kbd> varias veces para ciclar entre los 4 tipos de referencia.</p>
+          </div>
+        </div>
+
+        <!-- Simulador interactivo -->
+        <div class="simulator-box">
+          <div class="sim-title">🔬 SIMULADOR INTERACTIVO — Tipo de Cambio</div>
+          <div class="sim-content">
+            <div class="sim-inputs">
+              <div class="sim-input-group">
+                <label>Tipo de Cambio (celda $E$1)</label>
+                <input type="number" id="tipoCambio" value="7.80" step="0.01" min="1" />
+              </div>
+            </div>
+            <div class="sim-table-wrap">
+              <table class="sim-table" id="simTable">
+                <thead>
+                  <tr><th>Fila</th><th>Precio (Q.)</th><th>Fórmula</th><th>Resultado ($)</th></tr>
+                </thead>
+                <tbody id="simBody"></tbody>
+              </table>
+            </div>
+            <div class="sim-note">Cambia el tipo de cambio ↑ y ve cómo $E$1 actualiza TODA la columna automáticamente.</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========= TAREA ========= -->
+    <section class="section section-dark" id="tarea">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-badge">📝 TAREA</div>
+          <h2 class="section-title">El Gestor de <span class="highlight-cyan">Notas y Becas</span></h2>
+          <p class="section-desc">Consolida todo lo aprendido en un ejercicio práctico</p>
+        </div>
+
+        <div class="tarea-grid">
+
+          <div class="tarea-setup">
+            <div class="tarea-setup-title">📋 CONFIGURACIÓN DE LA HOJA</div>
+            <div class="tarea-excel-preview">
+              <div class="tarea-col-labels">
+                <span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span><span>G</span><span>H</span>
+              </div>
+              <div class="tarea-rows">
+                <div class="tarea-row header-r">
+                  <span>Alumno</span><span>Mate</span><span>Prog</span><span>Redes</span><span>Diseño</span><span>Total</span><span>Promedio</span><span>Beca</span>
+                </div>
+                <div class="tarea-row"><span class="t-name">Alumno 1</span><span>##</span><span>##</span><span>##</span><span>##</span><span class="t-formula">=SUMA(B2:E2)</span><span class="t-formula">=PROMEDIO(B2:E2)</span><span class="t-formula beca">=G2*$K$1</span></div>
+                <div class="tarea-row"><span class="t-name">...</span><span>...</span><span>...</span><span>...</span><span>...</span><span class="t-formula">↓</span><span class="t-formula">↓</span><span class="t-formula beca">↓</span></div>
+                <div class="tarea-row"><span class="t-name">Alumno 10</span><span>##</span><span>##</span><span>##</span><span>##</span><span class="t-formula">=SUMA(B11:E11)</span><span class="t-formula">=PROMEDIO(B11:E11)</span><span class="t-formula beca">=G11*$K$1</span></div>
+              </div>
+              <div class="tarea-k1">
+                <span class="k1-label">K1 = </span><span class="k1-val">15%</span>
+                <span class="k1-note">(Porcentaje de Beca — celda aislada)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="misiones">
+            <div class="mision-card mision1">
+              <div class="mision-num">MISIÓN 01</div>
+              <h4>📐 Funciones Básicas</h4>
+              <ul>
+                <li>Inventa <strong>10 alumnos</strong> con notas en 4 materias: Matemática, Programación, Redes y Diseño.</li>
+                <li>Usa <code>=SUMA()</code> para el total de puntos de cada alumno.</li>
+                <li>Usa <code>=PROMEDIO()</code> para la nota final.</li>
+              </ul>
+            </div>
+
+            <div class="mision-card mision2">
+              <div class="mision-num">MISIÓN 02</div>
+              <h4>🔍 Análisis de Datos</h4>
+              <ul>
+                <li>En celdas apartadas <strong>debajo</strong> de tu tabla:</li>
+                <li>Usa <code>=MAX(C2:C11)</code> para la nota más alta en Programación.</li>
+                <li>Usa <code>=MIN(C2:C11)</code> para la nota más baja.</li>
+                <li>Reto extra: ¿Cuántos alumnos hay con <code>=CONTARA(A2:A11)</code>?</li>
+              </ul>
+            </div>
+
+            <div class="mision-card mision3 mision-reto">
+              <div class="mision-num">🏆 MISIÓN 03 — EL RETO DEL $</div>
+              <h4>💰 Porcentaje de Beca</h4>
+              <ul>
+                <li>En la celda <strong>K1</strong>, escribe: <code>15%</code></li>
+                <li>Crea la columna <strong>"Beca"</strong> con la fórmula:<br><code>=G2*$K$1</code></li>
+                <li>Arrastra la fórmula hasta el alumno 10.</li>
+                <li>Verifica que <strong>$K$1 no cambia</strong> en ninguna fila.</li>
+                <li>Cambia el 15% a 20% en K1 y observa que todo se actualiza solo.</li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="entrega-info">
+          <div class="entrega-icon">📤</div>
+          <div>
+            <strong>ENTREGA:</strong> Laboratorio o en casa. Archivo nombrado como:
+            <code class="file-name">GestorNotas_TuNombre.xlsx</code>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========= FOOTER ========= -->
+  <footer class="footer">
+    <div class="footer-line"></div>
+    <div class="footer-content">
+      <div class="footer-left">
+        <span class="footer-clase">CLASE 03 · FUNCIONES DE EXCEL</span>
+        <span class="footer-sub">Computación Aplicada · 4to Bachillerato en Computación</span>
+      </div>
+      <div class="footer-right">
+        <span>Prof. Emerson Sec</span>
+        <span class="footer-school">Colegio Elim</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="../nav.js"></script>
+</body>
+</html>

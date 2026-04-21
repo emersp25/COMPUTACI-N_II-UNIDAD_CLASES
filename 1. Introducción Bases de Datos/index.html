@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bases de Datos Planas — 4to Bachillerato en Computación</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="../nav.css" />
+</head>
+<body>
+  <nav class="site-nav" data-root="../"></nav>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">📊 BD Planas</div>
+  <div class="nav-links">
+    <a href="#intro" onclick="setActive(this)">¿Qué es?</a>
+    <a href="#estructura" onclick="setActive(this)">Estructura</a>
+    <a href="#ventajas" onclick="setActive(this)">Ventajas</a>
+    <a href="#macros" onclick="setActive(this)">Macros</a>
+    <a href="#quiz" onclick="setActive(this)">Quiz</a>
+  </div>
+</nav>
+<div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge"><span></span> Ciclo I · 4to Bachillerato en Computación · PROF. EMERSON SEC</div>
+  <h1 class="hero-title">Bases de<br><span class="hl">Datos Planas</span></h1>
+  <p class="hero-subtitle">Clase · Unidad 1: Excel como sistema de gestión de información tabular y automatización básica con macros.</p>
+  <div class="hero-meta">
+    <div class="hero-meta-item">
+      <span class="label">Temas</span>
+      <span class="value">4 contenidos</span>
+    </div>
+    <div class="hero-meta-item">
+      <span class="label">Nivel</span>
+      <span class="value">Básico → Intermedio</span>
+    </div>
+    <div class="hero-meta-item">
+      <span class="label">Modalidad</span>
+      <span class="value">Teórica interactiva</span>
+    </div>
+  </div>
+  <div class="hero-scroll" onclick="document.getElementById('intro').scrollIntoView()">
+    <span>Comenzar clase</span>
+    <span class="arrow">↓</span>
+  </div>
+
+  <!-- Decorative mini spreadsheet -->
+  <div class="hero-grid">
+    <div class="hero-grid-cell col-header"></div>
+    <div class="hero-grid-cell col-header">A</div>
+    <div class="hero-grid-cell col-header">B</div>
+    <div class="hero-grid-cell row-header">1</div>
+    <div class="hero-grid-cell data">Nombre</div>
+    <div class="hero-grid-cell data">Edad</div>
+    <div class="hero-grid-cell row-header">2</div>
+    <div class="hero-grid-cell data">Ana</div>
+    <div class="hero-grid-cell data">17</div>
+    <div class="hero-grid-cell row-header">3</div>
+    <div class="hero-grid-cell data">Luis</div>
+    <div class="hero-grid-cell data">18</div>
+    <div class="hero-grid-cell row-header">4</div>
+    <div class="hero-grid-cell data">María</div>
+    <div class="hero-grid-cell data">17</div>
+    <div class="hero-grid-cell row-header">5</div>
+    <div class="hero-grid-cell data">Carlos</div>
+    <div class="hero-grid-cell data">18</div>
+  </div>
+</div>
+
+<!-- ─── SECCIÓN 1: ¿QUÉ ES? ─── -->
+<section id="intro">
+  <div class="section-number">01 / Concepto fundamental</div>
+  <h2 class="section-title reveal">¿Qué es una base<br>de datos plana?</h2>
+  <p class="section-lead reveal">Una forma sencilla de guardar información organizada en una sola tabla, sin relaciones complejas entre datos.</p>
+
+  <div class="cards reveal">
+    <div class="card">
+      <div class="card-icon">📋</div>
+      <div class="card-title">Una sola tabla</div>
+      <div class="card-body">Todos los datos viven en <strong style="color:var(--text)">una única hoja</strong>. No hay vínculos entre tablas como en bases de datos relacionales (eso lo veremos más adelante en el curso).</div>
+    </div>
+    <div class="card">
+      <div class="card-icon">🗂️</div>
+      <div class="card-title">Estructura simple</div>
+      <div class="card-body">Filas y columnas, nada más. Cada <strong style="color:var(--text)">columna</strong> es un campo (ej: nombre, edad) y cada <strong style="color:var(--text)">fila</strong> es un registro (ej: un alumno).</div>
+    </div>
+    <div class="card">
+      <div class="card-icon">📊</div>
+      <div class="card-title">Excel como ejemplo</div>
+      <div class="card-body">Microsoft Excel es el representante más popular de las bases de datos planas. Fácil de usar, pero con <strong style="color:var(--text)">limitaciones</strong> cuando los datos crecen.</div>
+    </div>
+    <div class="card">
+      <div class="card-icon">🌍</div>
+      <div class="card-title">Uso cotidiano</div>
+      <div class="card-body">Inventarios de tiendas pequeñas, listas de alumnos, registros de ventas sencillos, control de asistencia. Muy usado en Guatemala y en todo el mundo.</div>
+    </div>
+  </div>
+
+  <div style="margin-top: 3rem;" class="reveal">
+    <div style="background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:2rem; max-width:700px;">
+      <h3 style="font-family:'Syne',sans-serif; font-size:1.2rem; margin-bottom:1rem;">🔑 Definición clave</h3>
+      <p style="color:var(--text-muted); font-size:1rem; line-height:1.8;">
+        Una <strong style="color:var(--accent)">base de datos plana</strong> (también llamada <em>flat file database</em>) es un sistema de almacenamiento de información donde <strong style="color:var(--text)">todos los datos se guardan en un solo archivo o tabla</strong>, sin jerarquías ni relaciones entre diferentes conjuntos de datos.
+      </p>
+      <div style="margin-top:1.5rem; padding:1rem; background:rgba(57,211,83,0.06); border-radius:8px; border-left:3px solid var(--accent); font-size:0.9rem; color:var(--text-muted);">
+        💡 <strong style="color:var(--text)">Analogía:</strong> Imagina una libreta donde anotas los datos de tus compañeros: nombre, teléfono y dirección. Eso es una base de datos plana. No hay libretas conectadas entre sí, todo está en una sola página.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SECCIÓN 2: ESTRUCTURA ─── -->
+<section id="estructura">
+  <div class="section-number">02 / Anatomía de una tabla</div>
+  <h2 class="section-title reveal">Estructura de una tabla:<br>filas, columnas y registros</h2>
+  <p class="section-lead reveal">Haz clic en cualquier celda de la tabla interactiva y edita los datos. Observa cómo se organiza la información.</p>
+
+  <div class="table-demo-wrap reveal">
+    <div class="table-instructions">
+      <span class="icon">✏️</span>
+      <span>Esta tabla es <strong>editable</strong>. Puedes hacer clic en cualquier celda y cambiar los datos para practicar. La fila 1 (verde) son los <strong>encabezados</strong>; las demás son <strong>registros</strong>.</span>
+    </div>
+    <div class="spreadsheet">
+      <table id="demo-table">
+        <thead>
+          <tr>
+            <th></th>
+            <th class="col-letter">A</th>
+            <th class="col-letter">B</th>
+            <th class="col-letter">C</th>
+            <th class="col-letter">D</th>
+            <th class="col-letter">E</th>
+          </tr>
+        </thead>
+        <tbody id="table-body"></tbody>
+      </table>
+    </div>
+    <div class="table-labels">
+      <div class="tl"><div class="dot" style="background:rgba(57,211,83,0.7)"></div> Encabezados (campos)</div>
+      <div class="tl"><div class="dot" style="background:rgba(188,140,255,0.7)"></div> ID único (clave primaria)</div>
+      <div class="tl"><div class="dot" style="background:rgba(240,136,62,0.7)"></div> Datos numéricos</div>
+      <div class="tl"><div class="dot" style="background:rgba(88,166,255,0.15); border:1px solid var(--border)"></div> Datos de texto</div>
+    </div>
+  </div>
+
+  <div style="margin-top: 3rem;" class="reveal">
+    <h3 style="font-family:'Syne',sans-serif; font-size:1.3rem; margin-bottom:1.5rem;">Glosario de la tabla</h3>
+    <div class="glossary">
+      <div class="gloss-item">
+        <span class="gloss-term" style="background:rgba(57,211,83,0.1);color:var(--accent)">Campo / Columna</span>
+        <span class="gloss-def">Una <strong>categoría de información</strong>. En nuestro ejemplo: ID, Nombre, Grado, Nota, Aprobado. Cada campo almacena un tipo específico de dato.</span>
+      </div>
+      <div class="gloss-item">
+        <span class="gloss-term" style="background:rgba(88,166,255,0.1);color:var(--accent2)">Registro / Fila</span>
+        <span class="gloss-def">Un <strong>elemento completo</strong> de la tabla. Por ejemplo: la fila completa de un alumno con su nombre, grado, nota y estado de aprobación.</span>
+      </div>
+      <div class="gloss-item">
+        <span class="gloss-term" style="background:rgba(188,140,255,0.1);color:var(--accent4)">Clave Primaria</span>
+        <span class="gloss-def">El campo <strong>ID único</strong> que identifica cada registro. No puede repetirse. En Excel no es obligatoria, pero es una buena práctica usarla.</span>
+      </div>
+      <div class="gloss-item">
+        <span class="gloss-term" style="background:rgba(240,136,62,0.1);color:var(--accent3)">Celda</span>
+        <span class="gloss-def">La <strong>intersección</strong> entre una fila y una columna. Es la unidad mínima de almacenamiento. Por ejemplo: la celda B3 contiene el nombre del segundo alumno.</span>
+      </div>
+      <div class="gloss-item">
+        <span class="gloss-term" style="background:rgba(248,81,73,0.1);color:var(--danger)">Tipo de dato</span>
+        <span class="gloss-def">El <strong>formato</strong> del valor almacenado: texto (nombre), número (nota), fecha, lógico (verdadero/falso). En Excel es importante definir bien el tipo para evitar errores.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SECCIÓN 3: VENTAJAS Y LIMITACIONES ─── -->
+<section id="ventajas">
+  <div class="section-number">03 / Análisis crítico</div>
+  <h2 class="section-title reveal">Ventajas y limitaciones<br>de Excel como BD</h2>
+  <p class="section-lead reveal">Excel es poderoso para empezar, pero tiene techos. Conocerlos te hace mejor profesional.</p>
+
+  <div class="comparison reveal">
+    <div class="comp-col">
+      <div class="comp-header pro">✅ Ventajas</div>
+      <ul class="comp-list">
+        <li><span class="dot-pro">✓</span> Fácil de aprender y usar, sin conocimientos previos de programación</li>
+        <li><span class="dot-pro">✓</span> Disponible en casi todas las computadoras (estándar mundial)</li>
+        <li><span class="dot-pro">✓</span> Herramientas visuales: gráficas, colores, filtros integrados</li>
+        <li><span class="dot-pro">✓</span> Fórmulas y funciones para cálculos automáticos (SUMA, PROMEDIO, BUSCARV…)</li>
+        <li><span class="dot-pro">✓</span> Compartir archivos es simple (.xlsx por correo o Drive)</li>
+        <li><span class="dot-pro">✓</span> Ideal para pequeños volúmenes de datos (cientos o pocos miles de filas)</li>
+        <li><span class="dot-pro">✓</span> Permite automatización básica con macros y VBA</li>
+      </ul>
+    </div>
+    <div class="comp-col">
+      <div class="comp-header con">✗ Limitaciones</div>
+      <ul class="comp-list">
+        <li><span class="dot-con">✗</span> Límite de ~1,048,576 filas por hoja (no sirve para Big Data)</li>
+        <li><span class="dot-con">✗</span> No permite múltiples usuarios editando simultáneamente de forma segura</li>
+        <li><span class="dot-con">✗</span> Datos redundantes: si un nombre cambia, hay que actualizarlo en cada fila</li>
+        <li><span class="dot-con">✗</span> Sin control de acceso por usuario (cualquiera que abra el archivo ve todo)</li>
+        <li><span class="dot-con">✗</span> No soporta relaciones entre tablas como bases de datos relacionales</li>
+        <li><span class="dot-con">✗</span> Fácil corrupción de datos si se edita sin cuidado</li>
+        <li><span class="dot-con">✗</span> Lentitud notable con archivos muy grandes (más de 50,000 filas)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div style="margin-top:2.5rem;" class="reveal">
+    <div style="background:rgba(240,136,62,0.08); border:1px solid rgba(240,136,62,0.3); border-radius:12px; padding:1.5rem; max-width:900px;">
+      <h3 style="font-family:'Syne',sans-serif; font-size:1.1rem; color:var(--accent3); margin-bottom:0.75rem;">⚡ ¿Cuándo usar Excel vs una BD real?</h3>
+      <p style="color:var(--text-muted); font-size:0.9rem; line-height:1.7;">
+        Usa Excel cuando tengas <strong style="color:var(--text)">menos de 10,000 filas</strong>, solo <strong style="color:var(--text)">1-2 usuarios</strong> y necesites algo <strong style="color:var(--text)">rápido de montar</strong>.
+        Pasa a una BD real (MySQL, PostgreSQL, Access) cuando necesites <strong style="color:var(--text)">múltiples tablas relacionadas</strong>,
+        <strong style="color:var(--text)">muchos usuarios</strong> o <strong style="color:var(--text)">grandes volúmenes de datos</strong>.
+        En este curso aprenderemos ambos mundos progresivamente.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SECCIÓN 4: MACROS ─── -->
+<section id="macros">
+  <div class="section-number">04 / Automatización</div>
+  <h2 class="section-title reveal">Introducción a las Macros</h2>
+  <p class="section-lead reveal">Una macro es como enseñarle a Excel a hacer tu trabajo repetitivo de forma automática.</p>
+
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:2rem; max-width:1000px;" class="reveal">
+    <div>
+      <h3 style="font-family:'Syne',sans-serif; font-weight:700; margin-bottom:1rem;">¿Qué es una macro?</h3>
+      <p style="color:var(--text-muted); font-size:0.95rem; line-height:1.7; margin-bottom:1rem;">
+        Una <strong style="color:var(--accent)">macro</strong> es un conjunto de instrucciones grabadas que Excel ejecuta automáticamente cuando tú se lo indicas. Sirve para <strong style="color:var(--text)">automatizar tareas repetitivas</strong>.
+      </p>
+      <p style="color:var(--text-muted); font-size:0.95rem; line-height:1.7;">
+        Las macros en Excel están escritas en un lenguaje llamado <strong style="color:var(--accent2)">VBA</strong> (Visual Basic for Applications). No necesitas saber programar para grabar macros simples, pero conocer VBA te da más control.
+      </p>
+      <div style="margin-top:1.5rem; padding:1rem; background:rgba(188,140,255,0.08); border:1px solid rgba(188,140,255,0.25); border-radius:8px; font-size:0.88rem; color:var(--text-muted);">
+        💡 <strong style="color:var(--accent4)">Analogía:</strong> Es como grabar un video de tus acciones en Excel. Luego, al presionar un botón, Excel repite exactamente lo mismo.
+      </div>
+    </div>
+    <div>
+      <h3 style="font-family:'Syne',sans-serif; font-weight:700; margin-bottom:1rem;">¿Para qué sirven?</h3>
+      <div class="cards" style="grid-template-columns:1fr;">
+        <div class="card" style="padding:1rem;">
+          <div style="display:flex;gap:10px;align-items:center;">
+            <span style="font-size:1.3rem;">🔄</span>
+            <div>
+              <div class="card-title" style="font-size:0.9rem;">Tareas repetitivas</div>
+              <div class="card-body" style="font-size:0.82rem;">Dar formato a reportes, limpiar datos, ordenar tablas con un solo clic.</div>
+            </div>
+          </div>
+        </div>
+        <div class="card" style="padding:1rem;">
+          <div style="display:flex;gap:10px;align-items:center;">
+            <span style="font-size:1.3rem;">📨</span>
+            <div>
+              <div class="card-title" style="font-size:0.9rem;">Reportes automáticos</div>
+              <div class="card-body" style="font-size:0.82rem;">Generar e imprimir reportes con datos actualizados automáticamente.</div>
+            </div>
+          </div>
+        </div>
+        <div class="card" style="padding:1rem;">
+          <div style="display:flex;gap:10px;align-items:center;">
+            <span style="font-size:1.3rem;">✅</span>
+            <div>
+              <div class="card-title" style="font-size:0.9rem;">Validación de datos</div>
+              <div class="card-body" style="font-size:0.82rem;">Verificar que los datos ingresados sean correctos y alertar errores.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top:3rem;" class="reveal">
+    <h3 style="font-family:'Syne',sans-serif; font-weight:700; font-size:1.3rem; margin-bottom:1.5rem;">¿Cómo funciona una macro? — Flujo</h3>
+    <div class="macro-steps">
+      <div class="macro-step">
+        <div class="step-num">01</div>
+        <div class="step-content">
+          <div class="step-title">El usuario activa la macro</div>
+          <div class="step-desc">Puede ser mediante un botón en la hoja, un atajo de teclado (Ctrl+M) o desde el menú de macros en la pestaña Desarrollador.</div>
+        </div>
+      </div>
+      <div class="macro-step">
+        <div class="step-num">02</div>
+        <div class="step-content">
+          <div class="step-title">Excel lee el código VBA</div>
+          <div class="step-desc">El motor de VBA interpreta las instrucciones almacenadas en el archivo. Cada instrucción es una acción específica sobre la hoja.</div>
+        </div>
+      </div>
+      <div class="macro-step">
+        <div class="step-num">03</div>
+        <div class="step-content">
+          <div class="step-title">Ejecuta las instrucciones</div>
+          <div class="step-desc">Excel realiza automáticamente cada acción: seleccionar celdas, copiar, dar formato, calcular, escribir valores, etc.</div>
+        </div>
+      </div>
+      <div class="macro-step">
+        <div class="step-num">04</div>
+        <div class="step-content">
+          <div class="step-title">Resultado visible</div>
+          <div class="step-desc">En segundos, la tarea que tomaba 10 minutos queda completada. El usuario puede ejecutar la macro cuantas veces quiera.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top:2.5rem;" class="reveal">
+    <h3 style="font-family:'Syne',sans-serif; font-weight:700; font-size:1.1rem; margin-bottom:1rem;">Ejemplo de macro simple en VBA</h3>
+    <div class="macro-code-block">
+      <div class="code-header">
+        <div class="dots">
+          <div class="dot" style="background:#ff5f57"></div>
+          <div class="dot" style="background:#ffbd2e"></div>
+          <div class="dot" style="background:#28ca41"></div>
+        </div>
+        <span class="lang">VBA · Module1</span>
+      </div>
+      <pre><span class="cm">' Macro que pinta de amarillo las celdas con nota menor a 60</span>
+<span class="kw">Sub</span> <span class="fn">MarcarReprobados</span>()
+
+    <span class="kw">Dim</span> fila <span class="kw">As</span> Integer
+    <span class="kw">Dim</span> nota <span class="kw">As</span> Double
+
+    <span class="cm">' Recorrer filas del 2 al 20 (datos del estudiante)</span>
+    <span class="kw">For</span> fila = <span class="num">2</span> <span class="kw">To</span> <span class="num">20</span>
+        nota = <span class="fn">Cells</span>(fila, <span class="num">4</span>).Value  <span class="cm">' Columna D = Nota</span>
+
+        <span class="kw">If</span> nota &lt; <span class="num">60</span> <span class="kw">Then</span>
+            <span class="fn">Cells</span>(fila, <span class="num">4</span>).Interior.Color = <span class="fn">RGB</span>(<span class="num">255</span>, <span class="num">230</span>, <span class="num">0</span>)  <span class="cm">' Amarillo</span>
+        <span class="kw">Else</span>
+            <span class="fn">Cells</span>(fila, <span class="num">4</span>).Interior.Color = <span class="fn">RGB</span>(<span class="num">200</span>, <span class="num">255</span>, <span class="num">200</span>)  <span class="cm">' Verde claro</span>
+        <span class="kw">End If</span>
+    <span class="kw">Next</span> fila
+
+    <span class="fn">MsgBox</span> <span class="str">"¡Listo! Alumnos marcados según su nota."</span>
+
+<span class="kw">End Sub</span></pre>
+    </div>
+    <p style="margin-top:0.75rem; font-size:0.82rem; color:var(--text-dim);">⚠️ No te preocupes si no entiendes todo el código todavía. En las próximas clases prácticas lo veremos paso a paso.</p>
+  </div>
+</section>
+
+<!-- ─── SECCIÓN 5: QUIZ ─── -->
+<section id="quiz">
+  <div class="section-number">05 / Verificación</div>
+  <h2 class="section-title reveal">¿Qué aprendiste hoy?</h2>
+  <p class="section-lead reveal">Responde las preguntas para verificar tu comprensión de los conceptos. Selecciona la opción correcta.</p>
+
+  <div class="quiz-wrap reveal" id="quiz-container"></div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>4to Bachillerato en Computación · Bases de Datos Planas · Unidad 1</span>
+  <span>Clase teórica — <span id="fecha"></span></span>
+</footer>
+
+<script>
+  // ─── FECHA ───
+  document.getElementById('fecha').textContent = new Date().toLocaleDateString('es-GT', {
+    day: 'numeric', month: 'long', year: 'numeric'
+  });
+
+  // ─── PROGRESS BAR ───
+  window.addEventListener('scroll', () => {
+    const scrolled = window.scrollY;
+    const max = document.body.scrollHeight - window.innerHeight;
+    document.getElementById('progress').style.width = (scrolled / max * 100) + '%';
+  });
+
+  // ─── REVEAL ON SCROLL ───
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        e.target.style.transitionDelay = (i * 0.05) + 's';
+        e.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(r => io.observe(r));
+
+  // ─── NAV ACTIVE ON SCROLL ───
+  const sections = document.querySelectorAll('section');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 100) current = s.id; });
+    navLinks.forEach(a => {
+      a.classList.remove('active');
+      if (a.getAttribute('href') === '#' + current) a.classList.add('active');
+    });
+  });
+  function setActive(el) {
+    navLinks.forEach(a => a.classList.remove('active'));
+    el.classList.add('active');
+  }
+
+  // ─── INTERACTIVE TABLE ───
+  const tableData = [
+    { isHeader: true,  cells: ['ID',  'Nombre completo',       'Grado',           'Nota', 'Aprobado'] },
+    { isHeader: false, cells: ['001', 'Ana García López',      '4to Bachillerato', '88',  'Sí'] },
+    { isHeader: false, cells: ['002', 'Luis Hernández Pérez',  '4to Bachillerato', '55',  'No'] },
+    { isHeader: false, cells: ['003', 'María López Soto',      '4to Bachillerato', '92',  'Sí'] },
+    { isHeader: false, cells: ['004', 'Carlos Ramos Juárez',   '4to Bachillerato', '74',  'Sí'] },
+    { isHeader: false, cells: ['005', 'Sofía Tzoc Ixim',       '4to Bachillerato', '48',  'No'] },
+    { isHeader: false, cells: ['006', '', '', '', ''] },
+  ];
+
+  const tbody = document.getElementById('table-body');
+  tableData.forEach((row, ri) => {
+    const tr = document.createElement('tr');
+
+    const tdNum = document.createElement('td');
+    tdNum.className = 'row-num-cell';
+    tdNum.innerHTML = `<div class="row-num">${ri + 1}</div>`;
+    tr.appendChild(tdNum);
+
+    row.cells.forEach((cell, ci) => {
+      const td = document.createElement('td');
+      const input = document.createElement('input');
+      input.type = 'text';
+      input.value = cell;
+      if (row.isHeader)  input.className = 'header-cell';
+      else if (ci === 0) input.className = 'id';
+      else if (ci === 3) input.className = 'num';
+
+      if (ci === 3 && !row.isHeader) {
+        input.addEventListener('input', () => {
+          const nota = parseFloat(input.value);
+          const aprobCell = tr.querySelectorAll('input')[4];
+          if (!isNaN(nota) && aprobCell) {
+            aprobCell.value = nota >= 60 ? 'Sí' : 'No';
+          }
+        });
+      }
+      td.appendChild(input);
+      tr.appendChild(td);
+    });
+    tbody.appendChild(tr);
+  });
+
+  // ─── QUIZ ───
+  const questions = [
+    {
+      q: "¿Cuál es la característica principal de una base de datos plana?",
+      opts: [
+        "Tiene múltiples tablas relacionadas entre sí",
+        "Almacena toda la información en una sola tabla",
+        "Solo puede guardar datos numéricos",
+        "Requiere un servidor dedicado para funcionar"
+      ],
+      correct: 1,
+      feedback: "¡Correcto! Una BD plana usa una sola tabla. Las relaciones entre múltiples tablas corresponden al modelo relacional (como MySQL), que veremos más adelante."
+    },
+    {
+      q: "En una tabla de Excel, ¿cómo se llama cada fila que contiene la información completa de un elemento?",
+      opts: ["Campo", "Celda", "Columna", "Registro"],
+      correct: 3,
+      feedback: "¡Exacto! Cada fila es un REGISTRO. Las columnas son los CAMPOS (categorías). La intersección de ambas es la CELDA."
+    },
+    {
+      q: "¿Cuál de estas es una LIMITACIÓN real de Excel como base de datos?",
+      opts: [
+        "No puede sumar números automáticamente",
+        "No permite usar colores en las celdas",
+        "Varios usuarios no pueden editarlo de forma segura al mismo tiempo",
+        "No puede almacenar texto, solo números"
+      ],
+      correct: 2,
+      feedback: "¡Correcto! La edición concurrente segura es un problema real de Excel. Sistemas como MySQL o Google Sheets (en modo colaborativo) resuelven esto mejor."
+    },
+    {
+      q: "¿Qué lenguaje de programación utiliza Excel para las macros?",
+      opts: ["Python", "JavaScript", "VBA (Visual Basic for Applications)", "SQL"],
+      correct: 2,
+      feedback: "¡Muy bien! VBA es el lenguaje de macros de Excel y toda la suite de Microsoft Office. SQL lo usaremos para bases de datos relacionales más adelante."
+    },
+    {
+      q: "¿Para qué sirve la 'Clave Primaria' (ID) en una tabla?",
+      opts: [
+        "Para ordenar la tabla alfabéticamente",
+        "Para identificar de forma única cada registro sin repetirse",
+        "Para calcular el promedio de las notas",
+        "Para bloquear la edición de la tabla"
+      ],
+      correct: 1,
+      feedback: "¡Correcto! El ID único (clave primaria) garantiza que cada registro sea identificable. Sin ella, podríamos confundir dos personas con el mismo nombre."
+    }
+  ];
+
+  const qc = document.getElementById('quiz-container');
+  questions.forEach((item, qi) => {
+    const div = document.createElement('div');
+    div.className = 'quiz-q';
+    div.innerHTML = `
+      <div class="q-text">${qi + 1}. ${item.q}</div>
+      <div class="quiz-options">
+        ${item.opts.map((opt, oi) => `
+          <button class="quiz-opt" data-q="${qi}" data-o="${oi}" onclick="checkAnswer(this,${qi},${oi})">
+            <span style="font-family:'JetBrains Mono',monospace;font-size:0.75rem;opacity:0.5">${String.fromCharCode(65 + oi)}.</span>
+            ${opt}
+          </button>`).join('')}
+      </div>
+      <div class="quiz-feedback" id="fb-${qi}"></div>
+    `;
+    qc.appendChild(div);
+  });
+
+  function checkAnswer(btn, qi, oi) {
+    const btns = document.querySelectorAll(`[data-q="${qi}"]`);
+    btns.forEach(b => { b.disabled = true; b.style.cursor = 'default'; });
+    const fb = document.getElementById('fb-' + qi);
+    if (oi === questions[qi].correct) {
+      btn.classList.add('correct');
+      fb.className = 'quiz-feedback ok';
+      fb.textContent = '✓ ' + questions[qi].feedback;
+    } else {
+      btn.classList.add('wrong');
+      btns[questions[qi].correct].classList.add('correct');
+      fb.className = 'quiz-feedback fail';
+      fb.textContent = '✗ Respuesta incorrecta. La correcta es la opción ' +
+        String.fromCharCode(65 + questions[qi].correct) + '. ' + questions[qi].feedback;
+    }
+  }
+</script>
+
+<script src="../nav.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Macros en Excel — Cuarto Bachillerato Computación</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="../nav.css" />
+</head>
+<body>
+
+  <nav class="site-nav" data-root="../"></nav>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="header-grid">
+      <div class="header-badge">4to Bachillerato · Computación y Diseño</div>
+      <h1 class="header-title">MACROS EN EXCEL</h1>
+      <p class="header-sub">Prof. Emerson Sec &nbsp;|&nbsp; Bloque 2 — Clase Teórica</p>
+    </div>
+    <div class="progress-bar">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </header>
+
+  <!-- NAV DOTS -->
+  <nav class="dot-nav" id="dotNav"></nav>
+
+  <!-- MAIN CONTENT -->
+  <main class="sections-wrapper">
+
+    <!-- SECCIÓN 0: INTRO -->
+    <section class="content-section intro-section" data-index="0">
+      <div class="section-tag">Introducción</div>
+      <h2 class="section-title">¿Recuerdan lo que hicieron la clase pasada?</h2>
+      <div class="intro-cards">
+        <div class="intro-card card-blue reveal">
+          <span class="card-icon">🖱️</span>
+          <h3>Botón Ingresar</h3>
+          <p>Capturaron datos del formulario y los enviaron a la hoja de base de datos con un solo clic.</p>
+        </div>
+        <div class="intro-card card-green reveal delay-1">
+          <span class="card-icon">🗑️</span>
+          <h3>Botón Eliminar</h3>
+          <p>Limpiaron las celdas del formulario también con un clic, sin borrar nada a mano.</p>
+        </div>
+        <div class="intro-card card-amber reveal delay-2">
+          <span class="card-icon">🤔</span>
+          <h3>Pero… ¿Saben qué pasó por dentro?</h3>
+          <p>Hoy vamos a fundamentar por qué y cómo funcionó exactamente eso.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 1: AUTOMATIZACIÓN -->
+    <section class="content-section" data-index="1">
+      <div class="section-tag">Tema 1</div>
+      <h2 class="section-title">El Concepto de Automatización</h2>
+      <div class="two-col">
+        <div class="text-block reveal">
+          <h3>¿Por qué usamos Macros?</h3>
+          <p>Una macro no es magia. Es un <strong>algoritmo</strong>: una serie de instrucciones secuenciales que la computadora ejecuta paso a paso de forma automática.</p>
+          <ul class="styled-list">
+            <li>Reduce tareas repetitivas de <em>5 minutos</em> a <em>1 segundo</em></li>
+            <li>Elimina el error humano al copiar o borrar datos</li>
+            <li>Hace que un sistema de Excel se comporte como una mini aplicación</li>
+          </ul>
+        </div>
+        <div class="analogy-box reveal delay-1">
+          <div class="analogy-icon">📼</div>
+          <h3>La Analogía de la Grabadora</h3>
+          <p>La herramienta <strong>"Grabar Macro"</strong> funciona exactamente como una grabadora de audio antigua.</p>
+          <div class="analogy-steps">
+            <div class="a-step"><span>▶</span> Presionas <strong>Grabar</strong> → Excel empieza a memorizar</div>
+            <div class="a-step"><span>⏺</span> Haces clics, escribes, borras → Excel anota todo</div>
+            <div class="a-step"><span>⏹</span> Presionas <strong>Detener</strong> → Excel guarda la secuencia</div>
+            <div class="a-step"><span>🔁</span> Ejecutas → Excel repite TODO exactamente igual</div>
+          </div>
+          <p class="note">Excel no piensa. Solo memoriza y repite.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 2: VBA -->
+    <section class="content-section" data-index="2">
+      <div class="section-tag">Tema 2</div>
+      <h2 class="section-title">El "Fantasma" en la Máquina: VBA</h2>
+      <div class="vba-layout reveal">
+        <div class="vba-explain">
+          <h3>¿Qué pasa cuando detienen la grabación?</h3>
+          <p>Excel traduce todos esos clics a un lenguaje de programación llamado <strong>VBA</strong> — <em>Visual Basic for Applications</em>.</p>
+          <p>Sus clics del botón de la clase pasada se convirtieron en código real. Pueden verlo con <kbd>ALT + F11</kbd>.</p>
+        </div>
+        <div class="code-window">
+          <div class="code-header">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green-dot"></span>
+            <span class="code-title">Module1 — Excel VBA</span>
+          </div>
+          <pre class="code-block"><span class="kw">Sub</span> <span class="fn">IngresarDatos</span>()
+<span class="comment">' Tu macro generó algo similar a esto:</span>
+    Range(<span class="str">"A2"</span>).Select
+    ActiveCell.Value = Range(<span class="str">"B1"</span>).Value
+    Range(<span class="str">"B2"</span>).Select
+    ActiveCell.Value = Range(<span class="str">"B2"</span>).Value
+    Range(<span class="str">"B1"</span>).Select
+    Selection.ClearContents
+<span class="kw">End Sub</span></pre>
+          <p class="code-note">Esto es exactamente lo que Excel escribió por ustedes 👆</p>
+        </div>
+      </div>
+      <div class="insight-box reveal delay-1">
+        <span class="insight-icon">💡</span>
+        <p>No tienen que entender este código <em>todavía</em>. Pero saber que existe los diferencia de un usuario normal de Excel. Ustedes están viendo lo que hay detrás del telón.</p>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 3: REFERENCIAS -->
+    <section class="content-section" data-index="3">
+      <div class="section-tag">Tema 3 — ⚠️ El más importante</div>
+      <h2 class="section-title">El Talón de Aquiles: Referencias</h2>
+      <div class="ref-comparison reveal">
+        <div class="ref-card absolute-ref">
+          <div class="ref-header">
+            <span class="ref-icon">📌</span>
+            <h3>Referencia <strong>Absoluta</strong></h3>
+            <span class="badge badge-default">Por defecto</span>
+          </div>
+          <p>Si grabas haciendo clic en la celda <code>B5</code>, la macro <strong>siempre irá a B5</strong>, sin importar dónde estés.</p>
+          <div class="ref-example">
+            <span class="label">Excel recuerda:</span>
+            <code>"Ve a la celda B5"</code>
+          </div>
+          <p class="ref-risk">⚠️ Rígido. Puede causar errores si los datos cambian de posición.</p>
+        </div>
+        <div class="ref-vs">VS</div>
+        <div class="ref-card relative-ref">
+          <div class="ref-header">
+            <span class="ref-icon">🔀</span>
+            <h3>Referencia <strong>Relativa</strong></h3>
+            <span class="badge badge-pro">Modo Avanzado</span>
+          </div>
+          <p>Excel memoriza <strong>movimientos</strong>, no posiciones fijas. Debes activarla antes de grabar.</p>
+          <div class="ref-example">
+            <span class="label">Excel recuerda:</span>
+            <code>"Muévete 2 celdas a la derecha"</code>
+          </div>
+          <p class="ref-good">✅ Flexible. Se adapta a donde estés parado.</p>
+        </div>
+      </div>
+
+      <!-- Pregunta de reflexión interactiva -->
+      <div class="question-box reveal delay-1">
+        <h3>🤔 Piensen en esto…</h3>
+        <p>Su botón de <strong>"Eliminar"</strong> fue grabado con referencias absolutas apuntando a la fila 2. Ahora quieren eliminar la fila 10.</p>
+        <div class="q-options" id="refQuestion">
+          <button class="q-btn" data-correct="false" onclick="answerRef(this, false)">Borrará la fila 10 correctamente</button>
+          <button class="q-btn" data-correct="true" onclick="answerRef(this, true)">Borrará la fila 2 de nuevo</button>
+          <button class="q-btn" data-correct="false" onclick="answerRef(this, false)">Mostrará un error y se detendrá</button>
+        </div>
+        <div class="q-feedback" id="refFeedback"></div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 4: SEGURIDAD -->
+    <section class="content-section" data-index="4">
+      <div class="section-tag">Tema 4 — 🔐 Ciberseguridad</div>
+      <h2 class="section-title">Seguridad y Formatos de Archivo</h2>
+      <div class="security-grid">
+        <div class="sec-card reveal">
+          <div class="sec-icon">📄</div>
+          <h3>¿Por qué <code>.xlsm</code> y no <code>.xlsx</code>?</h3>
+          <p>Un archivo <code>.xlsx</code> normal <strong>no puede guardar macros</strong>. La "m" al final de <code>.xlsm</code> le avisa al sistema operativo que el archivo contiene <strong>código ejecutable</strong>.</p>
+          <div class="format-compare">
+            <div class="fmt">
+              <code>.xlsx</code>
+              <span>Solo datos y formato</span>
+              <span class="no-macro">❌ Sin macros</span>
+            </div>
+            <div class="fmt highlight-fmt">
+              <code>.xlsm</code>
+              <span>Datos + código VBA</span>
+              <span class="yes-macro">✅ Con macros</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="sec-card reveal delay-1">
+          <div class="sec-icon">⚠️</div>
+          <h3>La Barra Amarilla de Seguridad</h3>
+          <p>Cuando abren un <code>.xlsm</code>, Excel siempre muestra esta advertencia:</p>
+          <div class="warning-bar">
+            <span class="warn-icon">🛡️</span>
+            <span>ADVERTENCIA DE SEGURIDAD: Se han deshabilitado las macros.</span>
+            <button class="warn-btn">Habilitar contenido</button>
+          </div>
+          <div class="rule-box">
+            <span class="rule-num">REGLA DE ORO</span>
+            <p>Nunca habiliten macros de archivos descargados de fuentes desconocidas o enviados por correo sospechoso.</p>
+          </div>
+        </div>
+
+        <div class="sec-card reveal delay-2 virus-card">
+          <div class="sec-icon">🦠</div>
+          <h3>Virus de Macros — Historia Real</h3>
+          <p>En los años 90 y 2000, los hackers <strong>usaban macros para crear virus</strong>. El más famoso es el <em>Virus Melissa (1999)</em>.</p>
+          <ul class="styled-list">
+            <li>Se propagó por correo electrónico como un documento de Word</li>
+            <li>Al abrirlo, la macro se ejecutaba automáticamente</li>
+            <li>Infectó miles de servidores en pocas horas</li>
+          </ul>
+          <p class="teaser">📌 <em>¿Quieren saber más? Esa es su tarea…</em></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 5: REFLEXIÓN -->
+    <section class="content-section" data-index="5">
+      <div class="section-tag">Actividad Final</div>
+      <h2 class="section-title">Reflexión: Los Botones que Crearon</h2>
+      <p class="section-intro reveal">Analicen los botones de la clase anterior. ¿Qué fallas tienen si solo usamos la grabadora?</p>
+      <div class="reflection-grid">
+
+        <div class="reflection-card reveal">
+          <div class="r-num">01</div>
+          <h3>¿Qué pasa si presionan "Ingresar datos" sin haber escrito nada?</h3>
+          <button class="reveal-btn" onclick="toggleAnswer(this)">Ver respuesta ▾</button>
+          <div class="r-answer">
+            <p>La macro corre igual. Ingresará una fila vacía o con celdas en blanco a la base de datos. No hay ninguna validación que detenga el proceso.</p>
+            <span class="concept-tag">Concepto: Validación de Datos</span>
+          </div>
+        </div>
+
+        <div class="reflection-card reveal delay-1">
+          <div class="r-num">02</div>
+          <h3>¿Qué pasa si presionan "Eliminar" varias veces seguidas por accidente?</h3>
+          <button class="reveal-btn" onclick="toggleAnswer(this)">Ver respuesta ▾</button>
+          <div class="r-answer">
+            <p>Con referencias absolutas, seguirá borrando siempre la misma fila o celda objetivo. No hay límite ni confirmación. Podrían perder datos sin darse cuenta.</p>
+            <span class="concept-tag">Concepto: Manejo de Errores</span>
+          </div>
+        </div>
+
+        <div class="reflection-card reveal delay-2">
+          <div class="r-num">03</div>
+          <h3>¿Cuál es la solución a estas limitaciones?</h3>
+          <button class="reveal-btn" onclick="toggleAnswer(this)">Ver respuesta ▾</button>
+          <div class="r-answer">
+            <p>Programar directamente en VBA. Ahí podemos agregar condiciones (IF), mensajes de confirmación y validaciones. Eso es exactamente hacia donde vamos en los próximos temas.</p>
+            <span class="concept-tag">Próximo paso: Programar en VBA</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECCIÓN 6: TAREA -->
+    <section class="content-section tarea-section" data-index="6">
+      <div class="section-tag">Tarea</div>
+      <h2 class="section-title">📋 Investigación de Ciberseguridad</h2>
+      <div class="tarea-box reveal">
+        <div class="tarea-header">
+          <span class="tarea-virus">🦠</span>
+          <div>
+            <h3>El Virus Melissa (1999)</h3>
+            <p>Investiguen cómo este virus utilizó macros de Microsoft Office para infectar computadoras a nivel mundial.</p>
+          </div>
+        </div>
+        <div class="tarea-points">
+          <div class="t-point">
+            <span class="t-num">1</span>
+            <p>¿Qué fue el Virus Melissa y cómo funcionaba?</p>
+          </div>
+          <div class="t-point">
+            <span class="t-num">2</span>
+            <p>¿Cómo usaba las macros de Office para propagarse?</p>
+          </div>
+          <div class="t-point">
+            <span class="t-num">3</span>
+            <p>Los <strong>3 pasos exactos</strong> para habilitar o deshabilitar macros en el Centro de Confianza de Excel.</p>
+          </div>
+        </div>
+        <div class="tarea-entregable">
+          <span>📓</span>
+          <p><strong>Entregable:</strong> Mapa mental o resumen de 1 página en el cuaderno.</p>
+        </div>
+      </div>
+
+      <div class="closing reveal delay-1">
+        <p>¡Eso es todo por hoy! Recuerden: cada clic que hicieron la semana pasada era código. Ya son programadores que no lo saben todavía. 🚀</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- SECTION NAVIGATOR -->
+  <div class="section-nav">
+    <button class="nav-btn" id="prevBtn" onclick="navigate(-1)">← Anterior</button>
+    <span class="nav-counter" id="navCounter">1 / 7</span>
+    <button class="nav-btn" id="nextBtn" onclick="navigate(1)">Siguiente →</button>
+  </div>
+
+  <script src="script.js"></script>
+
+  <script src="../nav.js"></script>
+  
+</body>
+</html>

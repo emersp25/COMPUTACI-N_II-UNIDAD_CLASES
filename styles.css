@@ -1,0 +1,415 @@
+/* =============================================
+   DASHBOARD · COMPUTACIÓN II
+   ============================================= */
+
+:root {
+  --bg:        #0a0f1e;
+  --bg2:       #0f1629;
+  --card:      #131a2e;
+  --card2:     #1a2240;
+  --border:    #1e2d50;
+  --green:     #00ff88;
+  --cyan:      #00d4ff;
+  --yellow:    #ffd700;
+  --red:       #ff4d6d;
+  --text:      #e2eaf8;
+  --text-dim:  #8899bb;
+  --font-head: 'Orbitron', monospace;
+  --font-body: 'Exo 2', sans-serif;
+  --font-code: 'JetBrains Mono', monospace;
+  --radius:    14px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--green); }
+
+/* =============================================
+   HERO
+   ============================================= */
+.dash-hero {
+  position: relative;
+  min-height: 92vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 4rem 2rem;
+  text-align: center;
+}
+
+.dash-grid {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(0,255,136,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,255,136,0.05) 1px, transparent 1px);
+  background-size: 60px 60px;
+  animation: gridScroll 25s linear infinite;
+}
+
+@keyframes gridScroll {
+  from { background-position: 0 0; }
+  to   { background-position: 60px 60px; }
+}
+
+/* Radial glow center */
+.dash-hero::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 70% 60% at 50% 50%, rgba(0,212,255,0.07) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.dash-hero__inner {
+  position: relative; z-index: 2;
+  max-width: 760px;
+}
+
+.dash-pill {
+  display: inline-block;
+  background: rgba(0,212,255,0.1);
+  border: 1px solid rgba(0,212,255,0.35);
+  color: var(--cyan);
+  font-family: var(--font-code);
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  padding: 0.4rem 1.3rem;
+  border-radius: 50px;
+  margin-bottom: 2rem;
+  animation: fadeUp 0.7s ease both;
+}
+
+.dash-title {
+  display: flex; flex-direction: column;
+  margin-bottom: 1.5rem;
+  animation: fadeUp 0.85s ease both;
+}
+
+.dash-title__sub {
+  font-family: var(--font-head);
+  font-size: clamp(0.8rem, 2vw, 1rem);
+  color: var(--text-dim);
+  letter-spacing: 0.35em;
+  margin-bottom: 0.4rem;
+}
+
+.dash-title__main {
+  font-family: var(--font-head);
+  font-size: clamp(3rem, 9vw, 6.5rem);
+  font-weight: 900;
+  line-height: 0.95;
+  color: var(--green);
+  text-shadow: 0 0 60px rgba(0,255,136,0.2), 0 0 20px rgba(0,255,136,0.3);
+  letter-spacing: -0.02em;
+}
+
+.dash-desc {
+  color: var(--text-dim);
+  font-size: clamp(1rem, 2.2vw, 1.2rem);
+  margin-bottom: 2.5rem;
+  line-height: 1.7;
+  animation: fadeUp 1s ease both;
+}
+
+.dash-stats {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  animation: fadeUp 1.1s ease both;
+}
+
+.stat {
+  display: flex; flex-direction: column;
+  align-items: center; gap: 0.15rem;
+}
+
+.stat__num {
+  font-family: var(--font-head);
+  font-size: 2rem;
+  font-weight: 900;
+  color: var(--yellow);
+  text-shadow: 0 0 20px rgba(255,215,0,0.3);
+}
+
+.stat__label {
+  font-size: 0.78rem;
+  color: var(--text-dim);
+  letter-spacing: 0.1em;
+  font-family: var(--font-code);
+}
+
+.stat-div {
+  width: 1px; height: 40px;
+  background: linear-gradient(to bottom, transparent, var(--border), transparent);
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* =============================================
+   GRID DE CLASES
+   ============================================= */
+.dash-main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 5rem 1.5rem;
+}
+
+.dash-section-head {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.dash-section-head h2 {
+  font-family: var(--font-head);
+  font-size: clamp(1.6rem, 4vw, 2.5rem);
+  font-weight: 900;
+  margin-bottom: 0.5rem;
+}
+
+.dash-section-head p {
+  color: var(--text-dim);
+  font-size: 1rem;
+}
+
+.clase-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+/* ---- TARJETA DE CLASE ---- */
+.clase-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2rem;
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.clase-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--cyan), var(--green));
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.clase-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(0,255,136,0.35);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.4), 0 0 0 1px rgba(0,255,136,0.1);
+}
+
+.clase-card:hover::before { opacity: 1; }
+
+/* Featured card */
+.clase-card--featured {
+  border-color: rgba(0,255,136,0.2);
+  background: linear-gradient(135deg, var(--card), rgba(0,255,136,0.04));
+}
+
+.clase-card--featured::before { opacity: 0.6; }
+
+.clase-card__badge {
+  position: absolute;
+  top: 1rem; right: 1rem;
+  background: rgba(255,215,0,0.12);
+  border: 1px solid rgba(255,215,0,0.3);
+  color: var(--yellow);
+  font-family: var(--font-code);
+  font-size: 0.68rem;
+  padding: 0.25rem 0.7rem;
+  border-radius: 50px;
+  letter-spacing: 0.08em;
+}
+
+.clase-card__num {
+  font-family: var(--font-code);
+  font-size: 0.72rem;
+  color: var(--text-dim);
+  letter-spacing: 0.2em;
+}
+
+.clase-card__icon {
+  font-size: 3rem;
+  line-height: 1;
+}
+
+.clase-card__body { flex: 1; }
+
+.clase-card__body h3 {
+  font-family: var(--font-head);
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 0.6rem;
+  line-height: 1.25;
+}
+
+.clase-card__body p {
+  color: var(--text-dim);
+  font-size: 0.88rem;
+  margin-bottom: 1rem;
+  line-height: 1.5;
+}
+
+.clase-card__topics {
+  list-style: none;
+  display: flex; flex-direction: column; gap: 0.35rem;
+}
+
+.clase-card__topics li {
+  font-size: 0.82rem;
+  color: var(--text-dim);
+  padding-left: 1rem;
+  position: relative;
+}
+
+.clase-card__topics li::before {
+  content: '›';
+  position: absolute; left: 0;
+  color: var(--green);
+  font-weight: 700;
+}
+
+.clase-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.tag-available {
+  font-family: var(--font-code);
+  font-size: 0.72rem;
+  color: var(--green);
+  background: rgba(0,255,136,0.08);
+  border: 1px solid rgba(0,255,136,0.2);
+  padding: 0.25rem 0.7rem;
+  border-radius: 50px;
+}
+
+.clase-card__cta {
+  font-family: var(--font-code);
+  font-size: 0.8rem;
+  color: var(--cyan);
+  transition: color 0.2s;
+}
+
+.clase-card:hover .clase-card__cta { color: var(--green); }
+
+/* =============================================
+   INFO DEL CURSO
+   ============================================= */
+.course-info {
+  background: var(--bg2);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 3rem 1.5rem;
+}
+
+.course-info__inner {
+  max-width: 900px; margin: 0 auto;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.info-card {
+  display: flex; align-items: center; gap: 1rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.75rem;
+  min-width: 220px;
+  flex: 1;
+  max-width: 300px;
+}
+
+.info-icon { font-size: 2rem; flex-shrink: 0; }
+
+.info-card div {
+  display: flex; flex-direction: column; gap: 0.15rem;
+}
+
+.info-card strong {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.info-card span {
+  font-size: 0.78rem;
+  color: var(--text-dim);
+  font-family: var(--font-code);
+}
+
+/* =============================================
+   FOOTER
+   ============================================= */
+.dash-footer { padding: 0 1.5rem 2.5rem; }
+
+.footer-line {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border), transparent);
+  margin-bottom: 1.5rem;
+}
+
+.dash-footer__inner {
+  max-width: 1200px; margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap; gap: 0.5rem;
+}
+
+.footer-brand {
+  font-family: var(--font-head);
+  font-size: 0.8rem;
+  color: var(--green);
+  letter-spacing: 0.1em;
+}
+
+.footer-sub {
+  font-family: var(--font-code);
+  font-size: 0.75rem;
+  color: var(--text-dim);
+}
+
+/* =============================================
+   RESPONSIVE
+   ============================================= */
+@media (max-width: 600px) {
+  .dash-hero  { min-height: 100svh; padding: 5rem 1.25rem 3rem; }
+  .dash-stats { gap: 1.25rem; }
+  .stat__num  { font-size: 1.5rem; }
+  .clase-grid { grid-template-columns: 1fr; }
+  .course-info__inner { flex-direction: column; align-items: stretch; }
+  .info-card  { max-width: 100%; }
+  .dash-footer__inner { flex-direction: column; text-align: center; }
+}

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Computación II · Dashboard | Prof. Emerson Sec</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="nav.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- NAVBAR COMPARTIDA -->
+  <nav class="site-nav" data-root="./"></nav>
+
+  <!-- HERO -->
+  <header class="dash-hero">
+    <div class="dash-grid"></div>
+    <div class="dash-hero__inner">
+      <div class="dash-pill">4TO BACHILLERATO EN COMPUTACIÓN · COLEGIO ELIM</div>
+      <h1 class="dash-title">
+        <span class="dash-title__sub">UNIDAD II</span>
+        <span class="dash-title__main">Computación<br>Aplicada</span>
+      </h1>
+      <p class="dash-desc">Bases de datos, automatización y funciones en Excel.<br>Selecciona una clase para continuar.</p>
+      <div class="dash-stats">
+        <div class="stat">
+          <span class="stat__num">3</span>
+          <span class="stat__label">Clases</span>
+        </div>
+        <div class="stat-div"></div>
+        <div class="stat">
+          <span class="stat__num">100%</span>
+          <span class="stat__label">Disponibles</span>
+        </div>
+        <div class="stat-div"></div>
+        <div class="stat">
+          <span class="stat__num">~85</span>
+          <span class="stat__label">Min. totales</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- GRID DE CLASES -->
+  <main class="dash-main">
+    <div class="dash-section-head">
+      <h2>Clases disponibles</h2>
+      <p>Haz clic en cualquier tarjeta para acceder al contenido.</p>
+    </div>
+
+    <div class="clase-grid">
+
+      <!-- CLASE 1 -->
+      <a class="clase-card" href="./1. Introducción Bases de Datos/index.html">
+        <div class="clase-card__num">01</div>
+        <div class="clase-card__icon">🗄️</div>
+        <div class="clase-card__body">
+          <h3>Introducción a Bases de Datos</h3>
+          <p>Conceptos fundamentales, bases de datos planos con Excel y estructura de tablas.</p>
+          <ul class="clase-card__topics">
+            <li>¿Qué es una base de datos?</li>
+            <li>Bases de datos planos (Excel)</li>
+            <li>Filas, columnas y registros</li>
+            <li>Ventajas y limitaciones</li>
+          </ul>
+        </div>
+        <div class="clase-card__footer">
+          <span class="tag-available">✅ Disponible</span>
+          <span class="clase-card__cta">Ver clase →</span>
+        </div>
+      </a>
+
+      <!-- CLASE 2 -->
+      <a class="clase-card" href="./2. Macros/index.html">
+        <div class="clase-card__num">02</div>
+        <div class="clase-card__icon">⚡</div>
+        <div class="clase-card__body">
+          <h3>Macros en Excel</h3>
+          <p>Automatización de tareas repetitivas con macros y una introducción a VBA.</p>
+          <ul class="clase-card__topics">
+            <li>¿Qué es una Macro?</li>
+            <li>Grabar y ejecutar macros</li>
+            <li>Introducción a VBA</li>
+            <li>Casos de uso prácticos</li>
+          </ul>
+        </div>
+        <div class="clase-card__footer">
+          <span class="tag-available">✅ Disponible</span>
+          <span class="clase-card__cta">Ver clase →</span>
+        </div>
+      </a>
+
+      <!-- CLASE 3 -->
+      <a class="clase-card clase-card--featured" href="./3. Funciones/index.html">
+        <div class="clase-card__badge">⭐ ÚLTIMA</div>
+        <div class="clase-card__num">03</div>
+        <div class="clase-card__icon">📊</div>
+        <div class="clase-card__body">
+          <h3>Funciones de Excel</h3>
+          <p>El motor de los datos. Domina las funciones esenciales y las referencias absolutas.</p>
+          <ul class="clase-card__topics">
+            <li>Fórmulas vs. Funciones</li>
+            <li>SUMA, PROMEDIO, MAX, MIN</li>
+            <li>CONTAR y CONTARA</li>
+            <li>Referencias absolutas con $</li>
+          </ul>
+        </div>
+        <div class="clase-card__footer">
+          <span class="tag-available">✅ Disponible</span>
+          <span class="clase-card__cta">Ver clase →</span>
+        </div>
+      </a>
+
+    </div>
+  </main>
+
+  <!-- INFO DEL CURSO -->
+  <section class="course-info">
+    <div class="course-info__inner">
+      <div class="info-card">
+        <div class="info-icon">👨‍🏫</div>
+        <div>
+          <strong>Prof. Emerson Sec</strong>
+          <span>Docente de Computación</span>
+        </div>
+      </div>
+      <div class="info-card">
+        <div class="info-icon">🏫</div>
+        <div>
+          <strong>Colegio Elim</strong>
+          <span>4to Bachillerato en Computación</span>
+        </div>
+      </div>
+      <div class="info-card">
+        <div class="info-icon">📘</div>
+        <div>
+          <strong>Computación Aplicada</strong>
+          <span>Unidad II · 2026</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="dash-footer">
+    <div class="footer-line"></div>
+    <div class="dash-footer__inner">
+      <span class="footer-brand">COMPUTACIÓN II · COLEGIO ELIM</span>
+      <span class="footer-sub">Prof. Emerson Sec · 4to Bachillerato en Computación</span>
+    </div>
+  </footer>
+
+  <script src="nav.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

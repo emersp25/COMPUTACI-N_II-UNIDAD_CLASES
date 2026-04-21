@@ -1,0 +1,222 @@
+/* =============================================
+   NAV COMPARTIDA · COMPUTACIÓN II
+   Incluir en todas las páginas del curso
+   ============================================= */
+
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 9999;
+  background: rgba(10, 15, 30, 0.96);
+  border-bottom: 1px solid rgba(0, 255, 136, 0.15);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  font-family: 'Exo 2', 'Segoe UI', sans-serif;
+}
+
+.site-nav__inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+/* ---- LOGO ---- */
+.site-nav__logo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.site-nav__logo-icon {
+  width: 32px;
+  height: 32px;
+  background: linear-gradient(135deg, #00ff88, #00d4ff);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.site-nav__logo-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.site-nav__logo-title {
+  font-family: 'Orbitron', 'Exo 2', monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #00ff88;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+.site-nav__logo-sub {
+  font-size: 0.65rem;
+  color: #8899bb;
+  white-space: nowrap;
+}
+
+/* ---- LINKS ---- */
+.site-nav__links {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.site-nav__links a {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.85rem;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #8899bb;
+  border: 1px solid transparent;
+  transition: all 0.22s ease;
+  white-space: nowrap;
+}
+
+.site-nav__links a:hover {
+  color: #e2eaf8;
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.site-nav__links a.nav-active {
+  color: #00ff88;
+  background: rgba(0, 255, 136, 0.08);
+  border-color: rgba(0, 255, 136, 0.25);
+}
+
+.site-nav__links .nav-home a {
+  color: #00d4ff;
+}
+
+.site-nav__links .nav-home a:hover,
+.site-nav__links .nav-home a.nav-active {
+  background: rgba(0, 212, 255, 0.08);
+  border-color: rgba(0, 212, 255, 0.25);
+}
+
+.site-nav__links .nav-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 4px;
+  padding: 0.1rem 0.4rem;
+  flex-shrink: 0;
+}
+
+.nav-active .nav-num {
+  background: rgba(0, 255, 136, 0.15);
+  color: #00ff88;
+}
+
+/* ---- HAMBURGER (mobile) ---- */
+.site-nav__burger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 36px;
+  height: 36px;
+  background: none;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 8px;
+  cursor: pointer;
+  padding: 6px;
+  flex-shrink: 0;
+}
+
+.site-nav__burger span {
+  display: block;
+  height: 2px;
+  background: #8899bb;
+  border-radius: 2px;
+  transition: all 0.3s ease;
+  transform-origin: center;
+}
+
+.site-nav__burger.open span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+  background: #00ff88;
+}
+
+.site-nav__burger.open span:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+
+.site-nav__burger.open span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+  background: #00ff88;
+}
+
+/* ---- MOBILE MENU ---- */
+.site-nav__mobile {
+  display: none;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 1rem 1.5rem;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  background: rgba(10, 15, 30, 0.98);
+}
+
+.site-nav__mobile.open {
+  display: flex;
+}
+
+.site-nav__mobile a {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.65rem 1rem;
+  border-radius: 10px;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #8899bb;
+  border: 1px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.site-nav__mobile a:hover {
+  color: #e2eaf8;
+  background: rgba(255,255,255,0.04);
+}
+
+.site-nav__mobile a.nav-active {
+  color: #00ff88;
+  background: rgba(0,255,136,0.08);
+  border-color: rgba(0,255,136,0.2);
+}
+
+.site-nav__mobile .mob-home a {
+  color: #00d4ff;
+}
+
+/* ---- RESPONSIVE ---- */
+@media (max-width: 768px) {
+  .site-nav__links {
+    display: none;
+  }
+  .site-nav__burger {
+    display: flex;
+  }
+}
